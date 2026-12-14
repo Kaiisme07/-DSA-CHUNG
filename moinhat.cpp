@@ -59,7 +59,7 @@ using namespace std;
 		nodehd *dshd = NULL;
 	};
 	struct dsnhanvien{
-		nhanvien *ds[500]{}; // {} ð? t? t?o d? li?u ban ð?u là null h?t thay v? d? li?u rác
+		nhanvien *ds[500]{}; // {} Ã°? t? t?o d? li?u ban Ã°?u lÃ  null h?t thay v? d? li?u rÃ¡c
 		int n = 0;
 	};
 
