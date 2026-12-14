@@ -59,7 +59,7 @@ using namespace std;
 		nodehd *dshd = NULL;
 	};
 	struct dsnhanvien{
-		nhanvien *ds[500]{}; // {} ð? t? t?o d? li?u ban ð?u là null h?t thay v? d? li?u rác
+		nhanvien *ds[500]{}; // {} Ã°? t? t?o d? li?u ban Ã°?u lÃ  null h?t thay v? d? li?u rÃ¡c
 		int n = 0;
 	};
 
@@ -68,41 +68,11 @@ void khoitao(dsnhanvien& ds){
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+int menudong(const char* tieude, const char* ds[], int n,
+             nodevt* root = NULL,
+             bool hienThiVT = false,
+             dsnhanvien* dsnv = NULL,
+             int loaiMenu = 0);
 
 bool xacnhanthoat()
 {
@@ -125,13 +95,14 @@ bool xacnhanthoat()
         }
     }
 } 
+
 bool nhapDong(string &s){
     char c;
     s = "";
 
     while(true){
         c = getch();
-
+		
         if(c == 27){
             if(xacnhanthoat()) return false;
             cout << s;
@@ -205,82 +176,8 @@ bool nhapDong(char s[], int n)
 }
 
 
-
-void inhoa(string &s){
-    for(int i = 0; i < s.length(); i++){
-        if(s[i] >= 'a' && s[i] <= 'z'){
-            s[i] -= 32;
-        }
-    }
-}
-
-void inhoa(char s[]){
-    for(int i = 0; s[i] != '\0'; i++){
-        if(s[i] >= 'a' && s[i] <= 'z'){
-            s[i] -= 32;
-        }
-    }
-}
-
-void xoakhoangtrang2dau(string &s){
-    int i = 0;
-    int j = s.length() - 1;
-
-    while(i <= j && laKhoangTrang(s[i])) i++;
-    while(j >= i && laKhoangTrang(s[j])) j--;
-
-    int k = 0;
-
-    for(; i <= j; i++){
-        s[k++] = s[i];
-    }
-
-    s.resize(k);
-}
-
-void xoakhoangtrang2dau(char s[]){
-    int i = 0;
-    int j = 0;
-
-    while(s[j] != '\0') j++;
-    j--;
-
-    while(i <= j && laKhoangTrang(s[i])) i++;
-    while(j >= i && laKhoangTrang(s[j])) j--;
-
-    int k = 0;
-
-    for(; i <= j; i++){
-        s[k++] = s[i];
-    }
-
-    s[k] = '\0';
-}
-void xoaallkhoangtrang(string &s){
-    int k = 0;
-
-    for(int i = 0; i < s.length(); i++){
-        if(!laKhoangTrang(s[i])){
-            s[k++] = s[i];
-        }
-    }
-
-    s.resize(k);
-}
-
-void xoaallkhoangtrang(char s[]){
-    int k = 0;
-
-    for(int i = 0; s[i] != '\0'; i++){
-        if(!laKhoangTrang(s[i])){
-            s[k++] = s[i];
-        }
-    }
-
-    s[k] = '\0';
-}
-
-
+//======================= HAM CHUAN HOA===========================//
+#include"hamchuanhoa.h"
 
 
 int kq(char s[], char t[]){
@@ -382,8 +279,8 @@ bool nhap(nodevt *&root, vattu &x)
             cout << "Ma vat tu toi da 10 ky tu!\n";
             continue;
         }
-        inhoa(s);
-        xoaallkhoangtrang(s);
+        
+        chuanhoama(s);
         
         int i = 0;
         while(s[i] != '\0')
@@ -404,8 +301,7 @@ bool nhap(nodevt *&root, vattu &x)
         cout << "Nhap ten vat tu: ";
         if(!nhapDong(x.tenvt)) return false;
         
-        inhoa(x.tenvt);
-        xoakhoangtrang2dau(x.tenvt);
+        chuanhoa(x.tenvt);
         
         if(kiemtrarong(x.tenvt))
             cout << "Ten vat tu khong duoc de trong!\n";
@@ -415,8 +311,7 @@ bool nhap(nodevt *&root, vattu &x)
         cout << "Nhap don vi tinh: ";
         if(!nhapDong(x.dvt)) return false;
         
-        inhoa(x.dvt);
-        xoakhoangtrang2dau(x.dvt);
+       chuanhoa(x.dvt);
         
         if(kiemtrarong(x.dvt))
             cout << "Don vi tinh khong duoc de trong!\n";
@@ -596,7 +491,7 @@ void hieuchinhma(nodevt*& root, char mavt[])
             
             if(!nhapDong(mamoi, 11))
     return;
-            chuanhoa(mamoi);
+            chuanhoama(mamoi);
             if(mamoi[0] == '\0')
                 cout << "Ma vat tu khong duoc de trong!\n";
             else if(kq(mavt, mamoi) != 0 &&
@@ -660,16 +555,19 @@ void hieuchinhdvt(nodevt* root, char mavt[]){
 
 #include"nhapnv.h"
 #include"indsnv.h"
-#include"tkhd.h"
-#include"in10vt.h"
 
 #include"cuongmoi.h" 
 
+
+#include"tkhd.h"
+#include"in10vt.h"
+
+
 int menudong(const char* tieude, const char* ds[], int n,
-             nodevt *root = NULL,
-             bool hienThiVT = false,
-             dsnhanvien *dsnv = NULL,
-             int loaiMenu = 0)
+             nodevt *root,
+             bool hienThiVT,
+             dsnhanvien *dsnv,
+             int loaiMenu)
 {
     int c = 0;
     int k;
@@ -940,12 +838,17 @@ void xulyvattu(nodevt*& root)
                 break;
             }
             case 2:
+            	if (root==NULL){
+		cout << "Danh sach rong!\n";
+		getch();
+		break;
+	}
             	  do
     {
         cout <<"\nnhap ma vat tu can xoa: ";
      if(!nhapDong(ma, 11))
     break; 
-        chuanhoa(ma);
+        chuanhoama(ma);
         if(ma[0] == '\0')
             cout << "Ma vat tu khong duoc de trong!\n";
     } while(ma[0] == '\0' );
@@ -956,14 +859,18 @@ void xulyvattu(nodevt*& root)
 			  else cout << " khong tim thay vat tu!!!";
 			  getch();
               break;
-               case 3:
-	{
+               case 3:{
+            if (root==NULL){
+		cout << "Danh sach rong!\n";
+		getch();
+		break;
+	}
 		 do
     {
         cout << "\nNhap ma vat tu can hieu chinh: ";
       if(!nhapDong(ma, 11))
  	break; 
-        chuanhoa(ma);
+        chuanhoama(ma);
         if(ma[0] == '\0')
             cout << "Ma vat tu khong duoc de trong!\n";
        
@@ -1007,6 +914,10 @@ void xulynhanvien(dsnhanvien &ds)
                 break;
 
             case 1:
+            	if(ds.n <= 0){
+            		cout <<"Danh sach rong!\n";
+					getch();	break;
+				}
                 xoanhanvien(ds);
                 getch();
                 break;
@@ -1051,58 +962,152 @@ void xulyhoadon(dsnhanvien &ds,nodevt* root)
 
     } while(chon != 1);
 }
-double tinhdoanhthu(nodecthd* p)
+//===================== THONG KE DOANH THU THEO THANG =====================//
+
+double tinhdoanhthu(const cthd& ct)
 {
-    return p->info.soluong * p->info.dongia * (1 + p->info.VAT);
+    return ct.soluong * ct.dongia *
+           (100.0 + ct.VAT) / 100.0;
 }
+
 void thongkedoanhthuthang(dsnhanvien& ds, int namcanthongke)
 {
     double doanhthu[12] = {0};
 
+    int demHDXuat = 0;
+    int demHDCungNam = 0;
+    int demCTHD = 0;
+
     for(int i = 0; i < ds.n; i++)
     {
         nhanvien* nv = ds.ds[i];
-        nodehd* p = nv->dshd;
 
-        while(p != NULL)
+        if(nv == NULL) continue;
+
+        nodehd* hd = nv->dshd;
+
+        while(hd != NULL)
         {
-            if(p->info.loai == 'X' && p->daghi == true)
+            // Chi thong ke hoa don xuat da ghi
+            if(hd->info.loai == 'X' && hd->daghi == true)
             {
-                string ngay = p->info.ngaylaphd;
+                demHDXuat++;
 
-                int nam = (ngay[6] - '0') * 1000
-                        + (ngay[7] - '0') * 100
-                        + (ngay[8] - '0') * 10
-                        + (ngay[9] - '0');
+                string s = hd->info.ngaylaphd;
 
-                int thang = (ngay[3] - '0') * 10
-                          + (ngay[4] - '0');
-
-                if(nam == namcanthongke && thang >= 1 && thang <= 12)
+                // Kiem tra dinh dang dd/mm/yyyy
+                if(s.length() != 10 ||
+                   s[2] != '/' || s[5] != '/')
                 {
-                    nodecthd* q = p->info.dscthd;
+                    cout << "\nNgay khong hop le: "
+                         << s << endl;
 
-                    while(q != NULL)
+                    hd = hd->next;
+                    continue;
+                }
+
+                bool hopLe = true;
+
+                // Kiem tra cac vi tri phai la chu so
+                for(int j = 0; j < 10; j++)
+                {
+                    if(j == 2 || j == 5) continue;
+
+                    if(s[j] < '0' || s[j] > '9')
                     {
-                        doanhthu[thang - 1] += tinhdoanhthu(q);
-                        q = q->next;
+                        hopLe = false;
+                        break;
+                    }
+                }
+
+                if(!hopLe)
+                {
+                    hd = hd->next;
+                    continue;
+                }
+
+                int ngay =
+                    (s[0] - '0') * 10 + (s[1] - '0');
+
+                int thang =
+                    (s[3] - '0') * 10 + (s[4] - '0');
+
+                int nam =
+                    (s[6] - '0') * 1000 +
+                    (s[7] - '0') * 100 +
+                    (s[8] - '0') * 10 +
+                    (s[9] - '0');
+
+                // Kiem tra ngay thang
+                if(thang < 1 || thang > 12 ||
+                   ngay < 1 ||
+                   ngay > songaytrongthang(thang, nam))
+                {
+                    hd = hd->next;
+                    continue;
+                }
+
+                if(nam == namcanthongke)
+                {
+                    demHDCungNam++;
+
+                    nodecthd* ct = hd->info.dscthd;
+
+                    while(ct != NULL)
+                    {
+                        doanhthu[thang - 1] +=
+                            ct->info.soluong *
+                            ct->info.dongia *
+                            (100.0 + ct->info.VAT) / 100.0;
+
+                        demCTHD++;
+
+                        ct = ct->next;
                     }
                 }
             }
 
-            p = p->next;
+            hd = hd->next;
         }
     }
 
-    cout << "\nBANG THONG KE DOANH THU NAM "
-         << namcanthongke << endl;
+    cout << "\n========== THONG KE DOANH THU NAM "
+         << namcanthongke << " ==========\n";
 
-    cout << "THANG\tDOANH THU\n";
+    cout << fixed << setprecision(2);
+
+    cout << "\nTHANG\tDOANH THU\n";
+
+    double tong = 0;
 
     for(int i = 0; i < 12; i++)
     {
-        cout << i + 1 << "\t" << doanhthu[i] << endl;
+        cout << i + 1 << "\t"
+             << doanhthu[i] << endl;
+
+        tong += doanhthu[i];
     }
+
+    cout << "--------------------------------\n";
+    cout << "TONG DOANH THU: " << tong << endl;
+
+    // Thong tin kiem tra
+    cout << "\n========== KIEM TRA ==========\n";
+    cout << "So hoa don xuat da ghi: "
+         << demHDXuat << endl;
+
+    cout << "So hoa don thuoc nam nay: "
+         << demHDCungNam << endl;
+
+    cout << "So chi tiet hoa don duoc tinh: "
+         << demCTHD << endl;
+
+    if(demHDXuat == 0)
+        cout << "Khong tim thay hoa don xuat da ghi!\n";
+    else if(demHDCungNam == 0)
+        cout << "Khong co hoa don nao thuoc nam can thong ke!\n";
+    else if(demCTHD == 0)
+        cout << "Hoa don co the chua co chi tiet vat tu!\n";
 }
 void xulythongke(dsnhanvien& ds, nodevt *root)
 {
@@ -1148,15 +1153,48 @@ void xulythongke(dsnhanvien& ds, nodevt *root)
                 break;
             }
 
-            case 2:
-            {
-                cout << "Nhap nam can thong ke: ";
-                cin >> nam;
+           case 2:
+{
+    string sNam;
 
-                thongkedoanhthuthang(ds, nam);
-                getch();
-                break;
-            }
+    cout << "Nhap nam can thong ke: ";
+
+    if(!nhapDong(sNam))
+        break;
+
+    if(sNam.length() != 4)
+    {
+        cout << "\nNam phai co 4 chu so!";
+        getch();
+        break;
+    }
+
+    bool hopLe = true;
+    int nam = 0;
+
+    for(int i = 0; i < 4; i++)
+    {
+        if(sNam[i] < '0' || sNam[i] > '9')
+        {
+            hopLe = false;
+            break;
+        }
+
+        nam = nam * 10 + (sNam[i] - '0');
+    }
+
+    if(!hopLe || nam <= 0)
+    {
+        cout << "\nNam khong hop le!";
+        getch();
+        break;
+    }
+
+    thongkedoanhthuthang(ds, nam);
+
+    getch();
+    break;
+}
 
             case 3:
                 break;
