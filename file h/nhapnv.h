@@ -35,7 +35,7 @@ bool nhapmanv_them(const dsnhanvien &x, string &ma){
 		continue;
 	}
 	
-	chuanhoa(ma);
+	chuanhoama(ma);
 	
 	if(kiemtratrungnv(x, ma)) {
         cout << "Ma nhan vien da ton tai! Vui long nhap lai.\n";
@@ -71,7 +71,7 @@ bool nhapphainv(const dsnhanvien &x, string &phai){
 		cout << "Phai khong duoc rong! Vui long nhap lai\n";
 		continue;
 	}
-	chuanhoa(phai);
+	chuanhoama(phai);
 	if(phai != "NAM" && phai != "NU"){
 		cout << "Phai chi duoc la nam hoac nu!\n";
 		continue;
@@ -97,7 +97,6 @@ string ma;
 	
 string ho, ten;
 if(!(nhaphotennv(x, ho, "Nhap ho: "))) return;
-	
 if(!(nhaphotennv(x, ten, "Nhap ten: "))) return;
 	
 string phai;
@@ -199,7 +198,7 @@ bool nhapmanv_trung(const dsnhanvien &x, string &ma ,string s){
             continue;
         }
 
-        chuanhoa(ma);
+        chuanhoama(ma);
 
         if(!kiemtratrungnv(x, ma)){
             cout << "Ma khong ton tai! Vui long nhap lai.\n";
@@ -230,10 +229,11 @@ void xoanhanvien(dsnhanvien &x){
         }
 
         if(lc.length() != 1){
+        	cout << "Chi (Y/N)\n";
             continue;
         }
 
-        chuanhoa(lc);
+        inhoa(lc);
 
         if(lc != "Y" && lc != "N"){
             continue;
@@ -278,7 +278,7 @@ bool nhapmanv_moi_hieuchinh(const dsnhanvien &x, string &ma, string macu){
             continue;
         }
 
-        chuanhoa(ma);
+        chuanhoama(ma);
 
         if(ma != macu && kiemtratrungnv(x, ma)){
             cout << "Ma da ton tai!\n";
@@ -357,4 +357,5 @@ bool nhapmanv_moi_hieuchinh(const dsnhanvien &x, string &ma, string macu){
 		x.ds[vt]->phai = phaimoi;
 			cout << "Hieu chinh phai nhan vien thanh cong!\n"; 
 	}
+	
 	
