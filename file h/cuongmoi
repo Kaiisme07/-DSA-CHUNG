@@ -4,7 +4,6 @@
 // ===== KIEM TRA KY TU =====
 
 bool lachuso(char);
-bool lakhoangtrang(char);
 
 // ===== KIEM TRA VA CHUYEN DOI SO =====
 
@@ -18,20 +17,9 @@ bool chuyenthanhdouble(const std::string&, double&);
 
 int sosanhma(const char[], const char[]);
 
-void chuanhoama(char[]);
-void chuanhoama(std::string&);
-
-void inhoama(char[]);
-void inhoama(std::string&);
-
 bool chuakhoangtrang(const char[]);
 bool chuakhoangtrang(const std::string&);
 
-void xoakhoangtranghaidau(char[]);
-void xoakhoangtranghaidau(std::string&);
-
-void xoatoanbokhoangtrang(char[]);
-void xoatoanbokhoangtrang(std::string&);
 
 // ===== XU LY NGAY THANG =====
 
@@ -39,7 +27,7 @@ bool namnhuan(int);
 int songaytrongthang(int, int);
 
 bool tachchuoingay(const std::string&, std::string[]);
-bool tachngay(const std::string&, int&, int&, int&);
+bool chuyentimesangso(const std::string&, int&, int&, int&);
 bool chuanhoangay(std::string&);
 
 int sosanhngay(const std::string&, const std::string&);
@@ -60,11 +48,10 @@ bool lachuso(char c){
     
     return false;
 }
-bool lakhoangtrang(char c){
-    if(c == '\t' || c == ' ' || c == '\n' || c == '\f' || c == '\v' || c == '\r')
-        return true;
-    return false;
-}
+
+
+
+
 
 bool ronghoactoankhoangtrang(const string& s){
     for(char c: s){
@@ -80,6 +67,8 @@ bool kiemtrasonguyen(const string& s){
         if(!lachuso(c)) return false;
     return true;
 }
+
+
 
 int chuyenthanhso(const string& s){
     if(!kiemtrasonguyen(s)) return -1;
@@ -106,6 +95,10 @@ bool chuyenthanhdouble(const string& s, double& x){
     return true;
 }
 
+
+
+
+
 int sosanhma(const char a[], const char b[]){
     for(int i = 0; ; i++){
         if(a[i] < b[i]) return -1;
@@ -115,28 +108,6 @@ int sosanhma(const char a[], const char b[]){
     }
 }
 
-void chuanhoama(char ma[]){
-    xoatoanbokhoangtrang(ma);
-    inhoama(ma);
-}
-void chuanhoama(string& ma){
-    xoatoanbokhoangtrang(ma);
-    inhoama(ma);
-}
-
-void inhoama(char ma[]){
-    for(int i = 0; ma[i] != '\0'; i++){
-        if(ma[i] >= 'a' && ma[i] <= 'z')
-            ma[i] -= 32;
-    }
-}
-
-void inhoama(string& s){
-    for(char& c: s){
-        if(c >= 'a' && c <= 'z')
-            c -= 32;
-    }
-}
 
 bool chuakhoangtrang(const char s[]){
     for(int i = 0; s[i] != '\0'; i++){
@@ -152,58 +123,6 @@ bool chuakhoangtrang(const string& s){
     return false;
 }
 
-void xoakhoangtranghaidau(char c[]){
-    int i = 0;
-    while(c[i] != '\0') i++;
-    int left = 0;
-    int right = i - 1;
-    while(left <= right && lakhoangtrang(c[left])) left++;
-    while(left <= right && lakhoangtrang(c[right])) right--;
-    int dodaimoi = right-left + 1;
-    for(int i = 0; i < dodaimoi; i++){
-        c[i] = c[left];
-        left++;
-    }
-    c[dodaimoi] = '\0';
-}
-
-void xoakhoangtranghaidau(string& s){
-    int n = s.length();
-    int left = 0;
-    int right = n - 1;
-    while(left <= right && lakhoangtrang(s[left]))
-        left++;
-    while(right >= left && lakhoangtrang(s[right]))
-        right--;
-    
-    string temp;
-    for(int i = left; i <= right; i++){
-        temp += s[i];
-    }
-    s = temp;
-
-}
-
-void xoatoanbokhoangtrang(char ma[]){
-    int j = 0;
-    for(int i = 0; ma[i] != '\0'; i++){
-        if(!lakhoangtrang(ma[i])){
-            ma[j] = ma[i];
-            j++;
-        }
-    }
-    ma[j] = '\0';
-}
-
-void xoatoanbokhoangtrang(string& ma){
-    string temp;
-    for(char c: ma){
-        if(!lakhoangtrang(c)){
-            temp += c;
-        }
-    }
-    ma = temp;
-}
 
 // ===== NHOM HAM XU LY NGAY THANG =====
 
@@ -250,7 +169,7 @@ bool tachchuoingay(const string& s, string ds[]){
 }
 
 //chuyen ngay thang nam thanh so
-bool tachngay(const string& s, int& ngay, int& thang, int& nam){
+bool chuyentimesangso(const string& s, int& ngay, int& thang, int& nam){
     string ds[3];
     if(!tachchuoingay(s,ds)) return false;
     if(ds[0].length() > 2 || ds[1].length() > 2 || ds[2].length() != 4) return false;
@@ -269,7 +188,7 @@ bool tachngay(const string& s, int& ngay, int& thang, int& nam){
 
 bool chuanhoangay(string& s){
     int ngay, thang, nam;
-    if(!tachngay(s, ngay, thang, nam)) return false;
+    if(!chuyentimesangso(s, ngay, thang, nam)) return false;
     
     string sn = to_string(ngay);
     string st = to_string(thang);
@@ -298,8 +217,8 @@ int sosanhngay(const string& a, const string& b){
     int n1,t1,y1;
     int n2,t2,y2;
     
-    if(!tachngay(a, n1, t1, y1)) return -2;
-    if(!tachngay(b, n2, t2, y2)) return -2;
+    if(!chuyentimesangso(a, n1, t1, y1)) return -2;
+    if(!chuyentimesangso(b, n2, t2, y2)) return -2;
     
     if(y1 < y2) return -1;
     else if(y1 > y2) return 1;
@@ -470,7 +389,7 @@ bool kiemtrahd(const hoadon& hd){
     
     int ngay, thang, nam;
     
-    if(!tachngay(hd.ngaylaphd, ngay, thang, nam))
+    if(!chuyentimesangso(hd.ngaylaphd, ngay, thang, nam))
         return false;
     
     if(chuakhoangtrang(hd.ngaylaphd)) return false;
@@ -938,7 +857,7 @@ void xulylaphoadon(dsnhanvien& ds, nodevt* root){
             string chon;
             if(!nhapDong(chon)) return;
 
-            inhoama(chon);
+            inhoa(chon);
 
             if(chon == "Y"){
                 inhoadon(ds, s.c_str(), root);
@@ -999,8 +918,8 @@ void xulylaphoadon(dsnhanvien& ds, nodevt* root){
         cout << "Nhap loai hoa don (N/X): ";
         if(!nhapDong(s)) return;
 
-        xoakhoangtranghaidau(s);
-        inhoama(s);
+        xoakhoangtrang2dau(s);
+        inhoa(s);
 
         if(s == "N" || s == "X"){
             h.loai = s[0];
@@ -1019,6 +938,12 @@ void xulylaphoadon(dsnhanvien& ds, nodevt* root){
     }
 
     // XU LY CHI TIET HOA DON
+    const char* menu[] = {
+    "Them vat tu",
+    "Xoa vat tu",
+    "Xac nhan hoa don",
+    "Huy hoa don"
+};
     while(true){
 
         cout << "\n========== HOA DON "
@@ -1040,108 +965,105 @@ void xulylaphoadon(dsnhanvien& ds, nodevt* root){
 
         cout << "Tong tri gia: "
              << tinhgiatrihd(hd->info) << '\n';
+             int chon = menudong("QUAN LY CHI TIET HOA DON", menu, 4);
 
-        cout << "\n1. Them vat tu";
-        cout << "\n2. Xoa vat tu";
-        cout << "\n3. Xac nhan hoa don";
-        cout << "\n4. Huy hoa don";
-        cout << "\nNhap lua chon: ";
 
-        if(!nhapDong(s)){
-            huyhoadon(hd);
+ switch(chon){
+
+    case 0:{
+        cthd ct = cthd();
+
+        cout << "Nhap ma vat tu: ";
+        if(!nhapDong(s)) break;
+
+        chuanhoama(s);
+
+        if(s.empty() || s.length() > 10){
+            cout << "Ma vat tu khong hop le!\n";
+            break;
+        }
+
+        int i = 0;
+        for(; i < s.length(); i++)
+            ct.mavt[i] = s[i];
+
+        ct.mavt[i] = '\0';
+
+        cout << "Nhap so luong: ";
+        if(!nhapDong(s)) break;
+
+        if(!chuyenthanhdouble(s, ct.soluong)){
+            cout << "So luong khong hop le!\n";
+            break;
+        }
+
+        cout << "Nhap don gia: ";
+        if(!nhapDong(s)) break;
+
+        if(!chuyenthanhdouble(s, ct.dongia)){
+            cout << "Don gia khong hop le!\n";
+            break;
+        }
+
+        cout << "Nhap VAT (%): ";
+        if(!nhapDong(s)) break;
+
+        if(!chuyenthanhdouble(s, ct.VAT)){
+            cout << "VAT khong hop le!\n";
+            break;
+        }
+
+        if(themchitiet(hd, root, ct))
+            cout << "Them vat tu thanh cong!\n";
+
+        break;
+    }
+
+    case 1:{
+        cout << "Nhap ma vat tu can xoa: ";
+        if(!nhapDong(s)) break;
+
+        chuanhoama(s);
+
+        if(xoachitiet(hd, s.c_str()))
+            cout << "Xoa vat tu thanh cong!\n";
+
+        break;
+    }
+
+    case 2:{
+        if(xacnhanhoadon(ds, nv, hd, root)){
+            cout << "Ghi hoa don thanh cong!\n";
+
+            inhoadon(ds, hd->info.sohd, root);
+
+            hd = NULL;
+
+            getch();
             return;
         }
 
-        int chon = chuyenthanhso(s);
+        break;
+    }
 
-        switch(chon){
+    case 3:{
+        huyhoadon(hd);
+        cout << "Huy hoa don thanh cong!\n";
+        getch();
+        return;
+    }
 
-            case 1:{
-                cthd ct = cthd();
-
-                cout << "Nhap ma vat tu: ";
-                if(!nhapDong(s)) break;
-
-                chuanhoama(s);
-
-                if(s.empty() || s.length() > 10){
-                    cout << "Ma vat tu khong hop le!\n";
-                    break;
-                }
-
-                int i = 0;
-                for(; i < s.length(); i++)
-                    ct.mavt[i] = s[i];
-
-                ct.mavt[i] = '\0';
-
-                cout << "Nhap so luong: ";
-                if(!nhapDong(s)) break;
-
-                if(!chuyenthanhdouble(s, ct.soluong)){
-                    cout << "So luong khong hop le!\n";
-                    break;
-                }
-
-                cout << "Nhap don gia: ";
-                if(!nhapDong(s)) break;
-
-                if(!chuyenthanhdouble(s, ct.dongia)){
-                    cout << "Don gia khong hop le!\n";
-                    break;
-                }
-
-                cout << "Nhap VAT (%): ";
-                if(!nhapDong(s)) break;
-
-                if(!chuyenthanhdouble(s, ct.VAT)){
-                    cout << "VAT khong hop le!\n";
-                    break;
-                }
-
-                if(themchitiet(hd, root, ct))
-                    cout << "Them vat tu thanh cong!\n";
-
-                break;
-            }
-
-            case 2:{
-                cout << "Nhap ma vat tu can xoa: ";
-                if(!nhapDong(s)) break;
-
-                if(xoachitiet(hd, s.c_str()))
-                    cout << "Xoa vat tu thanh cong!\n";
-
-                break;
-            }
-
-            case 3:{
-                if(xacnhanhoadon(ds, nv, hd, root)){
-                    cout << "Ghi hoa don thanh cong!\n";
-
-                    inhoadon(ds, hd->info.sohd, root);
-
-                    hd = NULL;
-
-                    getch();
-                    return;
-                }
-
-                break;
-            }
-
-            case 4:{
-                huyhoadon(hd);
-                cout << "Huy hoa don thanh cong!\n";
-                getch();
-                return;
-            }
-
-            default:
-                cout << "Lua chon khong hop le!\n";
-        }
+    case -1:{
+        huyhoadon(hd);
+        return;
     }
 }
+}	
+}
+
+
+
+
 void danhsachhoadon(const dsnhanvien& dsnv){
     cout << "\n\n\t\t DANH SACH HOA DON\n\n";
 
