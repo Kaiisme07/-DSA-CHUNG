@@ -1,145 +1,210 @@
-//========================IN 10 VAT TU CO DOANH THU CAO NHAT TRONG 1 KHOANG THOI GIAN======================//
-int sosanhchar(char a[], char b[]){
-	int i = 0;
-	while(a[i] == b[i] && a[i] != '\0' && b[i] != '\0'){
-		i++;
-	}
-	if(a[i] == b[i]) return 0;
-	else if(a[i] > b[i]) return 1;
-	else 
-		return -1;
-}struct thongkevt{
-	char ma[11];
-	double doanhthu;	
+//======================== TOP 10 VAT TU CO DOANH THU CAO NHAT ========================//
+
+struct thongkevt
+{
+    char ma[11];
+    double doanhthu;
 };
 
-bool trungmavtmangthongke(thongkevt dstk[], int dem, char ma[]){
-	for (int i = 0; i < dem; i++){
-		if(sosanhchar(ma, dstk[i].ma) == 0){
-			return true;
-		}
-	}
-	return false;
+int sosanhchar(char a[], char b[])
+{
+    int i = 0;
+
+    while(a[i] == b[i] && a[i] != '\0' && b[i] != '\0')
+        i++;
+
+    if(a[i] == b[i]) return 0;
+    if(a[i] > b[i]) return 1;
+
+    return -1;
 }
 
-void merge(thongkevt dstk[], int l, int m, int r){
-	thongkevt *tmp = new thongkevt[r - l + 1];
-	int k = 0;
-	int i = l;
-	int j = m+1;
-		while(i <= m && j <= r){
-			if(dstk[i].doanhthu > dstk[j].doanhthu){
-				tmp[k] = dstk[i];
-				k++; i++;
-			}
-			else{
-				tmp[k] = dstk[j];
-				k++; j++;
-			}
-		}
-		
-		while(i <= m){
-			tmp[k] = dstk[i];
-				k++; i++;
-		}
-		
-		while(j <= r){
-			tmp[k] = dstk[j];
-				k++; j++;
-		}
-		
-		int z = 0;
-		for(l; l <= r; l++){
-			dstk[l] = tmp[z];
-			z++;
-		}
-		
-		delete[] tmp;
+void merge(thongkevt dstk[], int l, int m, int r)
+{
+    thongkevt *tmp = new thongkevt[r - l + 1];
+
+    int i = l;
+    int j = m + 1;
+    int k = 0;
+
+    while(i <= m && j <= r)
+    {
+        if(dstk[i].doanhthu >= dstk[j].doanhthu)
+            tmp[k++] = dstk[i++];
+        else
+            tmp[k++] = dstk[j++];
+    }
+
+    while(i <= m)
+        tmp[k++] = dstk[i++];
+
+    while(j <= r)
+        tmp[k++] = dstk[j++];
+
+    for(int z = 0; z < k; z++)
+        dstk[l + z] = tmp[z];
+
+    delete[] tmp;
 }
 
-void mergesort(thongkevt dstk[], int l, int r){
-	if( l >= r ) return;
-	int m = (l+r)/2;
-	mergesort(dstk, l, m);
-	mergesort(dstk, m+1, r);
-	merge(dstk, l, m, r);
+void mergesort(thongkevt dstk[], int l, int r)
+{
+    if(l >= r) return;
+
+    int m = (l + r) / 2;
+
+    mergesort(dstk, l, m);
+    mergesort(dstk, m + 1, r);
+
+    merge(dstk, l, m, r);
 }
 
+// Dem tong so chi tiet hoa don da ghi
+int demchitietthongke(const dsnhanvien &x)
+{
+    int dem = 0;
 
-void in10vattu(const dsnhanvien &x, nodevt *root){
-	int n = count(root); // ham count cua Du
-	if(n == 0){
-		cout << "Danh sach vat tu rong!" << endl;
-		return;
-	}
-	
-	thongkevt *dstk = new thongkevt[n];
-	int dem = 0;
-	
-	string tungay, denngay;
-	
-   while(true){
+    for(int i = 0; i < x.n; i++)
+    {
+        if(x.ds[i] == NULL) continue;
+
+        nodehd *hd = x.ds[i]->dshd;
+
+        while(hd != NULL)
+        {
+            if(hd->daghi == true && hd->info.loai == 'X')
+            {
+                nodecthd *ct = hd->info.dscthd;
+
+                while(ct != NULL)
+                {
+                    dem++;
+                    ct = ct->next;
+                }
+            }
+
+            hd = hd->next;
+        }
+    }
+
+    return dem;
+}
+
+void in10vattu(const dsnhanvien &x, nodevt *root)
+{
+    string tungay, denngay;
+
+    while(true)
+    {
         cout << "Nhap tu ngay: ";
-       	nhapngay(tungay);
+        if(!nhapngay(tungay)) return;
 
         cout << "Nhap den ngay: ";
-    	nhapngay(denngay);
+        if(!nhapngay(denngay)) return;
 
-        if(sosanhngayc(tungay, denngay) <= 0){
+        if(sosanhngay(tungay, denngay) <= 0)
             break;
-        }
 
-        cout << "Tu ngay phai nho hon den ngay! Vui long nhap lai!\n";
+        cout << "Tu ngay phai nho hon hoac bang den ngay!\n";
     }
-    
-    int i = 0;
-    while (i < x.n){
-    	nodehd *hd = x.ds[i]->dshd;
-    	while(hd != NULL){
-    		if(hd->info.loai == 'X' && hd->daghi == true && namtrongkhoangngayc(tungay, hd->info.ngaylaphd, denngay)){
-    			nodecthd *cthd = hd->info.dscthd;
-    			while(cthd != NULL){
-    				if(trungmavtmangthongke(dstk, dem, cthd->info.mavt)){
-    					for(int j = 0; j < dem; j++){
-    						if(sosanhchar(dstk[j].ma, cthd->info.mavt) == 0){
-    							dstk[j].doanhthu += cthd->info.soluong * cthd->info.dongia * (100 + cthd->info.VAT)/100.0;
-							}
-						}
-					}
-    				else{
-						coppy(dstk[dem].ma, cthd->info.mavt); // ham coppy cua Du
-						
-						dstk[dem].doanhthu = cthd->info.soluong * cthd->info.dongia * (100 + cthd->info.VAT)/100.0;
-						dem++;
-					}
-    				cthd = cthd -> next;
-				}
-			}
-    		hd = hd->next;
-		}
-    	i++;
-	}
-	
-	
-	if(dem == 0){
-    cout << "Khong co vat tu nao co doanh thu trong khoang nay!" << endl;
+
+    int max = demchitietthongke(x);
+
+    if(max == 0)
+    {
+        cout << "Khong co chi tiet hoa don xuat nao!\n";
+        return;
+    }
+
+    thongkevt *dstk = new thongkevt[max];
+    int dem = 0;
+
+    for(int i = 0; i < x.n; i++)
+    {
+        if(x.ds[i] == NULL) continue;
+
+        nodehd *hd = x.ds[i]->dshd;
+
+        while(hd != NULL)
+        {
+            if(hd->info.loai == 'X' &&
+               hd->daghi == true &&
+               namtrongkhoangngay(
+                   tungay,
+                   hd->info.ngaylaphd,
+                   denngay))
+            {
+                nodecthd *ct = hd->info.dscthd;
+
+                while(ct != NULL)
+                {
+                    int j;
+
+                    for(j = 0; j < dem; j++)
+                    {
+                        if(sosanhchar(dstk[j].ma, ct->info.mavt) == 0)
+                            break;
+                    }
+
+                    double thanhtien =
+                        ct->info.soluong *
+                        ct->info.dongia *
+                        (100.0 + ct->info.VAT) / 100.0;
+
+                    if(j < dem)
+                    {
+                        dstk[j].doanhthu += thanhtien;
+                    }
+                    else
+                    {
+                        coppy(dstk[dem].ma, ct->info.mavt);
+                        dstk[dem].doanhthu = thanhtien;
+                        dem++;
+                    }
+
+                    ct = ct->next;
+                }
+            }
+
+            hd = hd->next;
+        }
+    }
+
+    if(dem == 0)
+    {
+        cout << "Khong co vat tu nao co doanh thu trong khoang nay!\n";
+        delete[] dstk;
+        return;
+    }
+
+    mergesort(dstk, 0, dem - 1);
+
+    cout << "\nTOP 10 VAT TU CO DOANH THU CAO NHAT\n\n";
+
+    cout << left
+         << setw(8) << "HANG"
+         << setw(15) << "MA VAT TU"
+         << setw(30) << "TEN VAT TU"
+         << "DOANH THU\n";
+
+    cout << string(75, '-') << "\n";
+
+    for(int i = 0; i < dem && i < 10; i++)
+    {
+        nodevt *p = timvt(root, dstk[i].ma);
+
+        cout << left
+             << setw(8) << i + 1
+             << setw(15) << dstk[i].ma;
+
+        if(p != NULL)
+            cout << setw(30) << p->info.tenvt;
+        else
+            cout << setw(30) << "(Vat tu da xoa)";
+
+        cout << fixed << setprecision(2)
+             << dstk[i].doanhthu << "\n";
+    }
+
     delete[] dstk;
-    return;
-}
-	
-	// sap xep mang
-	int l = 0;
-	int r = dem-1;
-	mergesort(dstk, l, r);
-	// in mang
-    for(int j = 0; j < dem && j < 10; j++){
-		nodevt* p = timvt(root, dstk[j].ma); // ham timvt cua Du
-
-   		if(p != NULL){
-        	cout << p->info.tenvt <<" "<< dstk[j].doanhthu<< endl;
-    	}
-	}
-
-	//giai phong 
-	delete[] dstk;
 }
