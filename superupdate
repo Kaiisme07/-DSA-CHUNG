@@ -56,9 +56,10 @@ using namespace std;
 		nodehd *dshd = NULL;
 	};
 	struct dsnhanvien{
-		nhanvien *ds[500]{}; // {} đ? t? t?o d? li?u ban đ?u là null h?t thay v? d? li?u rác
+		nhanvien *ds[500]{}; // {} ð? t? t?o d? li?u ban ð?u là null h?t thay v? d? li?u rác
 		int n = 0;
 	};
+
 void khoitao(dsnhanvien& ds){
 	ds.n=0;
 }
@@ -684,7 +685,7 @@ void hieuchinhnhanvien(dsnhanvien &x)
         return;
     }
 string ma;
-			nhapmanv_trung(x, ma, "Nhap ma nhan vien muon hieu chinh: " );
+			if(!(nhapmanv_trung(x, ma, "Nhap ma nhan vien muon hieu chinh: " ))) return;
 		
     const char* ds[] = {
         "Hieu chinh ma nhan vien",
@@ -706,22 +707,22 @@ string ma;
         switch(chon)
         {
             case 0:
-                hieuchinhmanv(x);
+                hieuchinhmanv(x, ma );
                 getch();
                 break;
 
             case 1:
-                hieuchinhhonv(x);
+                hieuchinhhonv (x, ma);
                 getch();
                 break;
 
             case 2:
-                hieuchinhtennv(x);
+                hieuchinhtennv(x, ma);
                 getch();
                 break;
 
             case 3:
-                hieuchinhphainv(x);
+                hieuchinhphainv(x, ma);
                 getch();
                 break;
 
@@ -1092,6 +1093,7 @@ void chuongtrinh(nodevt*&root, dsnhanvien& ds)
 
     } while(chon != 6);
 }
+
 int main() {
     nodevt* root = NULL;
     dsnhanvien ds;
