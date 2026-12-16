@@ -1232,11 +1232,13 @@ void chuongtrinh(nodevt*&root, dsnhanvien& ds)
 
             case 4: 
                 cout << "\nChuc nang luu du lieu";
+				luufile(ds,root);
                 getch();
                 break;
 
             case 5: 
                 cout << "\nChuc nang doc du lieu";
+				docfile(ds,root);
                 getch();
                 break;
 
