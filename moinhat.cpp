@@ -763,7 +763,7 @@ int menuvattu(nodevt *root)
 {
     const char* ds[] = {
         "Them vat tu",
-        "Danh sach vat tu",
+        "Danh sach vat tu theo ten",
         "Xoa vat tu",
         "Hieu chinh vat tu",
         "Quay lai"
@@ -1226,18 +1226,15 @@ void chuongtrinh(nodevt*&root, dsnhanvien& ds)
                 break;
 
             case 3: 
-            //xulythongke
             xulythongke(ds, root);
                 break;
 
             case 4: 
-                cout << "\nChuc nang luu du lieu";
 				luufile(ds,root);
                 getch();
                 break;
 
             case 5: 
-                cout << "\nChuc nang doc du lieu";
 				docfile(ds,root);
                 getch();
                 break;
