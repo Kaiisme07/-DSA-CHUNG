@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cmath>
 #include <climits>
+#include <windows.h>
 using namespace std;
 
 //===================Danh sach CTHD===================
@@ -59,7 +60,7 @@ using namespace std;
 		nodehd *dshd = NULL;
 	};
 	struct dsnhanvien{
-		nhanvien *ds[500]{}; // {} Ã°? t? t?o d? li?u ban Ã°?u lÃ  null h?t thay v? d? li?u rÃ¡c
+		nhanvien *ds[500]{};
 		int n = 0;
 	};
 
@@ -67,7 +68,11 @@ void khoitao(dsnhanvien& ds){
 	ds.n=0;
 }
 
-
+void setColor(int color) {
+    SetConsoleTextAttribute(
+        GetStdHandle(STD_OUTPUT_HANDLE), color
+    );
+}
 int menudong(const char* tieude, const char* ds[], int n,
              nodevt* root = NULL,
              bool hienThiVT = false,
@@ -176,10 +181,8 @@ bool nhapDong(char s[], int n)
 }
 
 
-//======================= HAM CHUAN HOA===========================//
+//======================= HAM CHUAN HOA===========================
 #include"hamchuanhoa.h"
-
-
 int kq(char s[], char t[]){
     int i = 0;
     while(s[i] != '\0' && t[i] != '\0')
@@ -377,6 +380,7 @@ void LNR(nodevt *root)
 void danhsachvattu(nodevt *root)
 {
     cout << "\n\n";
+    setColor(11);
     cout << "\t\t\t DANH SACH VAT TU\n\n";
 
     cout << left
@@ -386,7 +390,7 @@ void danhsachvattu(nodevt *root)
          << setw(15) << "SO LUONG TON" << endl;
 
     cout << "---------------------------------------------------------------\n";
-
+setColor(7);
     if(root == NULL)
         cout << "\t\tDanh sach vat tu rong!\n";
     else
@@ -418,25 +422,41 @@ void sapxep(vattu a[],int n){
 	}
 	
 }
-void intheoten(nodevt*root){
-	int i=count(root);
-	if (i==0)
-	{
-		cout << " khong co phan tu!"<< endl;
-		return ;
-	}
-	vattu *a=new vattu [i];
-	int dem=0;
-	duavaomang(root,a,dem);
-	sapxep(a,dem);
-	cout<<"MAVT\t TENVATU\t DONVITINH\t SOLUONGTON\n\n";
-	for (int j=0;j<dem;j++){
-		cout << a[j].mavt << "      ";
-		cout << a[j].tenvt<< "      ";
-		cout << a[j].dvt<<"        ";
-		cout << a[j].soluongton<< "      ";
-		cout << endl;
-	}
+void intheoten(nodevt* root) {
+    int i = count(root);
+
+    if (i == 0) {
+        setColor(12);
+        cout << "Khong co phan tu!" << endl;
+        setColor(7);
+        return;
+    }
+
+    vattu* a = new vattu[i];
+    int dem = 0;
+
+    duavaomang(root, a, dem);
+    sapxep(a, dem);
+
+    setColor(11);
+    cout << left;
+    cout << setw(15) << "MAVT"
+         << setw(30) << "TENVATU"
+         << setw(20) << "DONVITINH"
+         << setw(15) << "SOLUONGTON" << endl;
+             setColor(7);
+
+    cout << string(80, '-') << endl;
+
+    for (int j = 0; j < dem; j++) {
+        cout << setw(15) << a[j].mavt
+             << setw(30) << a[j].tenvt
+             << setw(20) << a[j].dvt
+             << setw(15) << a[j].soluongton
+             << endl;
+    }
+
+
     delete[] a;
 }
 void xoavattu(nodevt*&root,char * mavt){
@@ -561,7 +581,7 @@ void hieuchinhdvt(nodevt* root, char mavt[]){
 
 #include"tkhd.h"
 #include"in10vt.h"
-
+#include"luuvadocfile.h" 
 
 int menudong(const char* tieude, const char* ds[], int n,
              nodevt *root,
@@ -576,16 +596,18 @@ int menudong(const char* tieude, const char* ds[], int n,
     {
         system("cls");
 
-        cout << "\n\n" << tieude << "\n";
+      for (int i = 0; i < n; i++) {
+    if (i == c) {
+        setColor(9); 
+        cout << " >> " << ds[i] << endl;
+    }
+    else {
+        setColor(7); 
+        cout << "    " << ds[i] << endl;
+    }
+}
 
-        for(int i = 0; i < n; i++)
-        {
-            if(i == c)
-                cout << "  >> " << ds[i] << " <<\n";
-            else
-                cout << "     " << ds[i] << "\n";
-        }
-
+setColor(7);
         if(hienThiVT)
             danhsachvattu(root);
 
@@ -594,10 +616,13 @@ int menudong(const char* tieude, const char* ds[], int n,
 
         if(loaiMenu == 2 && dsnv != NULL)
           danhsachhoadon(*dsnv);
+          {
+		  setColor(14);
         cout << "\nUP/DOWN: Len/Xuong\n";
         cout << "ENTER: Chon\n";
         cout << "ESC: Quay lai menu truoc\n";
-
+}
+setColor(7);
         k = getch();
 
         if(k == 27)
@@ -763,7 +788,7 @@ int menuvattu(nodevt *root)
 {
     const char* ds[] = {
         "Them vat tu",
-        "Danh sach vat tu theo ten",
+        "Danh sach vat tu theo ten ",
         "Xoa vat tu",
         "Hieu chinh vat tu",
         "Quay lai"
@@ -1230,12 +1255,12 @@ void chuongtrinh(nodevt*&root, dsnhanvien& ds)
                 break;
 
             case 4: 
-				luufile(ds,root);
+                luufile(ds,root); 
                 getch();
                 break;
 
             case 5: 
-				docfile(ds,root);
+                docfile(ds,root);
                 getch();
                 break;
 
