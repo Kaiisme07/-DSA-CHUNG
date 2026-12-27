@@ -842,7 +842,7 @@ void xulylaphoadon(dsnhanvien& ds, nodevt* root){
     while(true){
         cout << "Nhap so hoa don: ";
         if(!nhapDong(s)) return;
-
+        getch();
         chuanhoama(s);
 
         if(s.empty() || s.length() > 20){
