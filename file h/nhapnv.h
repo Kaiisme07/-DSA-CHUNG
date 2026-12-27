@@ -35,7 +35,7 @@ bool nhapmanv_them(const dsnhanvien &x, string &ma){
 		continue;
 	}
 	
-	chuanhoama(ma);
+	chuanhoa(ma);
 	
 	if(kiemtratrungnv(x, ma)) {
         cout << "Ma nhan vien da ton tai! Vui long nhap lai.\n";
@@ -71,7 +71,7 @@ bool nhapphainv(const dsnhanvien &x, string &phai){
 		cout << "Phai khong duoc rong! Vui long nhap lai\n";
 		continue;
 	}
-	chuanhoama(phai);
+	chuanhoa(phai);
 	if(phai != "NAM" && phai != "NU"){
 		cout << "Phai chi duoc la nam hoac nu!\n";
 		continue;
@@ -97,6 +97,7 @@ string ma;
 	
 string ho, ten;
 if(!(nhaphotennv(x, ho, "Nhap ho: "))) return;
+	
 if(!(nhaphotennv(x, ten, "Nhap ten: "))) return;
 	
 string phai;
@@ -125,6 +126,7 @@ if(!(nhapphainv(x, phai))) return;
 
 void indsnvtheoma(dsnhanvien x){
 	cout <<"\n\n";
+	setColor(11);
 	cout <<"\t\t DANH SACH NHAN VIEN\n\n";
 
 	cout << left
@@ -134,7 +136,7 @@ void indsnvtheoma(dsnhanvien x){
          << setw(15) << "PHAI" << endl;
 
     cout << "---------------------------------------------------------------\n";
-    
+    setColor(7);
     if(x.n == 0){
 		cout << "\t\tDanh sach nhan vien rong!\n"; 
 	}
@@ -198,7 +200,7 @@ bool nhapmanv_trung(const dsnhanvien &x, string &ma ,string s){
             continue;
         }
 
-        chuanhoama(ma);
+        chuanhoa(ma);
 
         if(!kiemtratrungnv(x, ma)){
             cout << "Ma khong ton tai! Vui long nhap lai.\n";
@@ -229,11 +231,10 @@ void xoanhanvien(dsnhanvien &x){
         }
 
         if(lc.length() != 1){
-        	cout << "Chi (Y/N)\n";
             continue;
         }
 
-        inhoa(lc);
+        chuanhoa(lc);
 
         if(lc != "Y" && lc != "N"){
             continue;
@@ -278,7 +279,7 @@ bool nhapmanv_moi_hieuchinh(const dsnhanvien &x, string &ma, string macu){
             continue;
         }
 
-        chuanhoama(ma);
+        chuanhoa(ma);
 
         if(ma != macu && kiemtratrungnv(x, ma)){
             cout << "Ma da ton tai!\n";
@@ -357,5 +358,4 @@ bool nhapmanv_moi_hieuchinh(const dsnhanvien &x, string &ma, string macu){
 		x.ds[vt]->phai = phaimoi;
 			cout << "Hieu chinh phai nhan vien thanh cong!\n"; 
 	}
-	
 	
