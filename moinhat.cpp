@@ -494,44 +494,57 @@ void xoavattu(nodevt*&root,char * mavt){
 	}
 }
 
-void hieuchinhma(nodevt*& root, char mavt[])
+
+void hieuchinhma(nodevt*& root, nodevt*& goc, char mavt[])
 {
-    if(root== NULL) return;
-    if(kq(mavt,root->info.mavt) < 0)
-        hieuchinhma(root->pleft, mavt);
-    else if(kq(mavt,root->info.mavt) > 0)
-        hieuchinhma(root->pright, mavt);
+    if(root == NULL) return;
+
+    if(kq(mavt, root->info.mavt) < 0)
+        hieuchinhma(root->pleft, goc, mavt);
+
+    else if(kq(mavt, root->info.mavt) > 0)
+        hieuchinhma(root->pright, goc, mavt);
+
     else
     {
         char mamoi[11];
-	cin.ignore(1000, '\n');
+        cin.ignore(1000, '\n');
+
         do
         {
             cout << "Nhap ma vat tu moi: ";
-            
+
             if(!nhapDong(mamoi, 11))
-    return;
+                return;
+
             chuanhoama(mamoi);
+
             if(mamoi[0] == '\0')
                 cout << "Ma vat tu khong duoc de trong!\n";
+
             else if(kq(mavt, mamoi) != 0 &&
-                    checktrungvt(root, mamoi)==true)
+                    checktrungvt(goc, mamoi))
                 cout << "Ma vat tu da ton tai!\n";
+
         } while(mamoi[0] == '\0' ||
                 (kq(mavt, mamoi) != 0 &&
-                 checktrungvt(root, mamoi)));
-        if(kq(mavt, mamoi) == 0){
+                 checktrungvt(goc, mamoi)));
+
+        if(kq(mavt, mamoi) == 0)
+        {
             cout << "Ma vat tu khong thay doi!";
             return;
         }
-        vattu x =root->info;
+
+        vattu x = root->info;
         coppy(x.mavt, mamoi);
-        xoavattu(root, mavt);
-        insert(root, x);
+
+        xoavattu(goc, mavt);
+        insert(goc, x);
+
         cout << "Hieu chinh ma vat tu thanh cong!";
     }
 }
-
 
 void hieuchinhten(nodevt* root , char mavt[]){
     if(root == NULL) return;
@@ -656,17 +669,20 @@ setColor(7);
 
 
 
-void hieuchinh(nodevt*& root, char mavt[])
+
+void hieuchinh(nodevt*& root, nodevt*& goc, char mavt[])
 {
     if(root == NULL)
     {
         cout << "Khong tim thay vat tu!";
         return;
     }
-    if(kq(mavt,root->info.mavt) < 0)
-        hieuchinh(root->pleft, mavt);
-    else if(kq(mavt,root->info.mavt) > 0)
-        hieuchinh(root->pright, mavt);
+
+    if(kq(mavt, root->info.mavt) < 0)
+        hieuchinh(root->pleft, goc, mavt);
+
+    else if(kq(mavt, root->info.mavt) > 0)
+        hieuchinh(root->pright, goc, mavt);
 
     else
     {
@@ -685,11 +701,13 @@ void hieuchinh(nodevt*& root, char mavt[])
         switch(chon)
         {
             case 0:
-                hieuchinhma(root, mavt);
+                hieuchinhma(root, goc, mavt);
                 break;
+
             case 1:
                 hieuchinhten(root, mavt);
                 break;
+
             case 2:
                 hieuchinhdvt(root, mavt);
                 break;
@@ -699,7 +717,6 @@ void hieuchinh(nodevt*& root, char mavt[])
         }
     }
 }
-
 
 void hieuchinhnhanvien(dsnhanvien &x)
 {
@@ -732,23 +749,19 @@ string ma;
         {
             case 0:
                 hieuchinhmanv(x, ma );
-                getch();
-                break;
+                return;
 
             case 1:
                 hieuchinhhonv (x, ma);
-                getch();
-                break;
+                return;
 
             case 2:
                 hieuchinhtennv(x, ma);
-                getch();
-                break;
+                return;
 
             case 3:
                 hieuchinhphainv(x, ma);
-                getch();
-                break;
+                 return;
 
             case 4:
                 return;
@@ -902,7 +915,7 @@ void xulyvattu(nodevt*& root)
     } while(ma[0] == '\0');
     if(timvt(root, ma) != NULL)
     {
-        hieuchinh(root, ma);
+        hieuchinh(root,root, ma);
     }
     else
     {
